@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Warm paper + ink + coral design tokens */
+@theme {
+  --color-paper: #f1efe9;
+  --color-canvas: #f8f7f3;
+  --color-grid: #e4dfd3;
+  --color-card: #ffffff;
+  --color-ink: #1c1b19;
+  --color-ink-2: #3a3935;
+  --color-muted: #6f6c64;
+  --color-faint: #a19d93;
+  --color-line: #e7e3da;
+  --color-line-2: #d5d0c4;
+  --color-chip: #efece5;
+  --color-hover: #f5f3ee;
+
+  --color-coral-50: #fdf2ed;
+  --color-coral-100: #fbe3d8;
+  --color-coral-200: #f6c4af;
+  --color-coral-300: #f19e81;
+  --color-coral-400: #ec805c;
+  --color-coral-500: #e8673f;
+  --color-coral-600: #d4532c;
+  --color-coral-700: #b04222;
+
+  --color-code: #2b2a26;
+  --color-code-2: #353430;
+  --color-ok: #2f9e44;
+  --color-danger: #c92a2a;
+  --color-warn: #d9480f;
+
+  --shadow-hard: 3px 3px 0 0 #1c1b19;
+  --shadow-hard-lg: 5px 5px 0 0 #1c1b19;
+  --shadow-hard-coral: 3px 3px 0 0 #e8673f;
+  --shadow-hard-coral-lg: 5px 5px 0 0 #e8673f;
+  --shadow-soft: 0 1px 2px rgb(28 27 25 / 0.05), 0 4px 14px rgb(28 27 25 / 0.05);
+  --shadow-pop: 0 18px 40px -12px rgb(28 27 25 / 0.25), 0 3px 8px rgb(28 27 25 / 0.08);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-coral-200);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cfc9bc transparent;
+}
+
+/* Bold outlined card with a hard offset shadow */
+@utility card-hard {
+  background: var(--color-card);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-hard);
+}
+
+/* Soft card used in the side column */
+@utility card-soft {
+  background: #fffefc;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Dashed zone with a mono label */
+@utility zone {
+  border: 1.5px dashed var(--color-line-2);
+  border-radius: 14px;
+  background: rgb(248 247 243 / 0.55);
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  background: var(--color-chip);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+@utility pill-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  background: var(--color-ink);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Square grid background, like graph paper */
+@utility bg-grid {
+  background-color: var(--color-canvas);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+/* ── CodeMirror ───────────────────────────────────────── */
+.cm-editor {
+  height: 100%;
+}
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+  line-height: 1.7 !important;
+}
+.cm-tooltip-autocomplete {
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+/* ── cmdk ─────────────────────────────────────────────── */
+[cmdk-item][data-selected="true"] {
+  background: var(--color-coral-50);
+  outline: 1.5px solid var(--color-ink);
+}
+[cmdk-group-heading] {
+  padding: 12px 12px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
